@@ -1,3 +1,8 @@
+using GYM_Project.Contexts;
+using GYM_Project.IRepositories;
+using GYM_Project.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace GYM_Project
 {
     public class Program
@@ -9,7 +14,14 @@ namespace GYM_Project
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            var app = builder.Build();
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddDbContext<GymDbContext>(option =>
+            {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("defualtConnection"));
+            });
+
+           var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
