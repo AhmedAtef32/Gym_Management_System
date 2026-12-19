@@ -19,5 +19,23 @@ namespace GYM_Project.Repositories
             var plans = await _dbContext.plans.AsNoTracking().ToListAsync();
             return plans;
         }
+
+
+        public async Task<Plan?> GetByIdAsync(int id , CancellationToken cancellationToken)
+        {
+            return await _dbContext.plans.FindAsync([id],cancellationToken);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+             return await _dbContext.SaveChangesAsync();
+            }
+            catch(DbUpdateException ex)
+            {
+                return 0;
+            }
+        }
     }
 }
