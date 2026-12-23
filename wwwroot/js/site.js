@@ -12,8 +12,18 @@
     });
 
     // Confirm before submitting dangerous forms: <form data-confirm="Are you sure?">
-    document.querySelectorAll("form[data-confirm]").forEach(form =>
-        form.addEventListener("submit", e => { if (!confirm(form.dataset.confirm)) e.preventDefault(); }));
+    document.querySelectorAll("form[data-confirm]").forEach(form => {
+        console.log(form.dataset);
+        if (form.dataset.confirmAttached) return;
+
+        form.dataset.confirmAttached = "true";
+
+        form.addEventListener("submit", e => {
+            if (!confirm(form.dataset.confirm)) {
+                e.preventDefault();
+            }
+        });
+    });
 
     // Live search: <input data-search="#target"> filters children marked [data-search-item]
     document.querySelectorAll("[data-search]").forEach(input => {

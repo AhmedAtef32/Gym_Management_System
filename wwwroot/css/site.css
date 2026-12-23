@@ -37,6 +37,8 @@
 
 * {
     box-sizing: border-box;
+    margin:0;
+    padding:0;
 }
 
 html, body {
@@ -1276,7 +1278,7 @@ a {
 /* ---------- Forms ---------- */
 
 .form-card {
-    max-width: 860px;
+    max-width:full ;
 }
 
 .form-section {
