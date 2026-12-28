@@ -19,6 +19,8 @@ namespace GYM_Project
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IPlanServices, PLanServices>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberServices, MemberServices>();
 
             builder.Services.AddDbContext<GymDbContext>(option =>
             {

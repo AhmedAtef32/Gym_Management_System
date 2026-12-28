@@ -11,6 +11,8 @@ namespace GYM_Project.Configurations
             builder.Property(x => x.CreatedAt)
                 .HasDefaultValueSql("GETDATE()");
 
+            builder.Ignore(x => x.Status);
+
             builder.HasOne(x => x.Member)
                 .WithMany(x => x.MemberSubscriptions)
                 .HasForeignKey(x => x.MemberId)
