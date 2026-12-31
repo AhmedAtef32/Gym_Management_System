@@ -1,6 +1,7 @@
 using GYM_Project.Contexts;
 using GYM_Project.IRepositories;
 using GYM_Project.IServices;
+using GYM_Project.Profiles;
 using GYM_Project.Repositories;
 using GYM_Project.Services;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,7 @@ namespace GYM_Project
             builder.Services.AddScoped<IPlanServices, PLanServices>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberServices, MemberServices>();
+            builder.Services.AddAutoMapper(Mapper => Mapper.AddProfile<MapperProfile>());
 
             builder.Services.AddDbContext<GymDbContext>(option =>
             {

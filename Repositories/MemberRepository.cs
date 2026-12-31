@@ -2,6 +2,7 @@
 using GYM_Project.Entites;
 using GYM_Project.IRepositories;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace GYM_Project.Repositories;
 
@@ -32,4 +33,27 @@ public class MemberRepository : IMemberRepository
         return member;
 
     }
+    public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
+    {
+        var member = await _dbContext.members.FirstOrDefaultAsync(m => m.Id == id ,ct);
+
+        return member;
+    }
+
+    public async Task<int> CreateAsync(Member member, CancellationToken ct = default)
+    {
+        await _dbContext.members.AddAsync(member);
+        
+
+        return await _dbContext.SaveChangesAsync(ct);
+
+    }
+
+
+    public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.members.AnyAsync(predicate, cancellationToken);
+    }
+
+   
 }

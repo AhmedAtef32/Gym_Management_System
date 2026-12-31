@@ -1,4 +1,6 @@
-﻿using GYM_Project.IRepositories;
+﻿using AutoMapper;
+using GYM_Project.Entites;
+using GYM_Project.IRepositories;
 using GYM_Project.IServices;
 using GYM_Project.ViewModels.Member;
 
@@ -7,25 +9,19 @@ namespace GYM_Project.Services;
 public class MemberServices:IMemberServices
 {
     private readonly IMemberRepository _memberRepository;
+    private readonly IMapper _mapper;
 
-    public MemberServices(IMemberRepository memberRepository)
+    public MemberServices(IMemberRepository memberRepository, IMapper mapper)
     {
         _memberRepository = memberRepository;
+        _mapper = mapper;
     }
 
     public async Task<IEnumerable<MemberViewModel>> GetAllAsync(CancellationToken ct = default)
     {
         var members = await _memberRepository.GetAllAsync(ct);
 
-        var membersViewModel = members.Select(m => new MemberViewModel()
-        {
-            Id = m.Id,
-            Name = m.Name,
-            Email = m.Email,
-            Gender = m.Gender.ToString(),
-            Phone = m.Phone,
-            Photo = m.Photo
-        });
+        var membersViewModel = _mapper.Map<IEnumerable<MemberViewModel>>(members);
 
 
         return membersViewModel;
@@ -40,23 +36,34 @@ public class MemberServices:IMemberServices
         if (member is null)
             return null;
 
-        var memberDetails = new MemberDetailsViewModel()
-        {
-            Id = member.Id,
-            Name = member.Name,
-            Email = member.Email,
-            DateOfBirth = member.DateOfBirth.ToShortDateString(),
-            Gender = member.Gender.ToString(),
-            Phone = member.Phone,
-            Photo = member.Photo,
-            Address = $"{member.Address.BuildingNumber} - {member.Address.Streat} -{member.Address.City}",
-            PlanName = member.MemberSubscriptions.FirstOrDefault()?.Plan?.Name,
-            MemberShipStartDate = member.MemberSubscriptions.FirstOrDefault()?.StartDate.ToShortDateString(),
-            MemberShipEndDate = member.MemberSubscriptions.FirstOrDefault()?.EndDate.ToShortDateString(),
-            MemberShipStatus = member.MemberSubscriptions.FirstOrDefault() is null ? null :
-            member.MemberSubscriptions.FirstOrDefault()?.Status
-        };
+        var memberDetails = _mapper.Map<MemberDetailsViewModel>(member);
 
         return memberDetails;
+    }
+
+    public async Task<EditMemberViewModel?> GetMemberForEditAsync(int Id, CancellationToken ct = default)
+    {
+        var member = await _memberRepository.GetByIdAsync(Id, ct);
+
+        if (member is null)
+            return null;
+
+        var EditMemberViewModel = _mapper.Map<EditMemberViewModel>(member);
+
+        return EditMemberViewModel;
+    }
+
+
+    public async Task<bool> CreateAsync(CreateMemberViewModel createMemberViewModel,CancellationToken ct = default)
+    {
+        if (await _memberRepository.AnyAsync(m => m.Email == createMemberViewModel.Email || m.Phone == createMemberViewModel.Phone, ct))
+            return false;
+
+
+        var member = _mapper.Map<Member>(createMemberViewModel);
+
+        return await _memberRepository.CreateAsync(member) > 0;
+
+
     }
 }

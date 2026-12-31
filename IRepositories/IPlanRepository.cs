@@ -1,4 +1,5 @@
 ﻿using GYM_Project.Entites;
+using System.Linq.Expressions;
 
 namespace GYM_Project.IRepositories
 {
@@ -8,5 +9,7 @@ namespace GYM_Project.IRepositories
 
         public Task<Plan?> GetByIdAsync(int id, CancellationToken cancellationToken);
         public Task<int> UpdateAsync( CancellationToken cancellationToken);
+
+
     }
 }
